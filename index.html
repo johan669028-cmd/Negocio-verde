@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioConecta Bogotá - Conectando Residuos Orgánicos con Oportunidades</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdfa;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flow-arrow::after {
+            content: '→';
+            font-size: 2rem;
+            color: #118AB2;
+            margin: 0 1rem;
+            line-height: 1;
+        }
+        .flow-arrow-down::after {
+             content: '↓';
+             display: block;
+             font-size: 2rem;
+             color: #118AB2;
+             margin: 0.5rem auto;
+             line-height: 1;
+        }
+        :root {
+            --color-red: #FF6B6B;
+            --color-yellow: #FFD166;
+            --color-green: #06D6A0;
+            --color-blue: #118AB2;
+            --color-dark-blue: #073B4C;
+        }
+        .bg-palette-red { background-color: var(--color-red); }
+        .bg-palette-yellow { background-color: var(--color-yellow); }
+        .bg-palette-green { background-color: var(--color-green); }
+        .bg-palette-blue { background-color: var(--color-blue); }
+        .bg-palette-dark-blue { background-color: var(--color-dark-blue); }
+        .text-palette-red { color: var(--color-red); }
+        .text-palette-yellow { color: var(--color-yellow); }
+        .text-palette-green { color: var(--color-green); }
+        .text-palette-blue { color: var(--color-blue); }
+        .text-palette-dark-blue { color: var(--color-dark-blue); }
+        .border-palette-blue { border-color: var(--color-blue); }
+    </style>
+</head>
+<body class="bg-gray-50 text-palette-dark-blue">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-6xl font-black text-palette-blue mb-4">BioConecta Bogotá</h1>
+            <p class="text-xl md:text-2xl text-palette-dark-blue font-semibold">Transformando residuos orgánicos en oportunidades sostenibles.</p>
+            <p class="text-lg text-gray-600 mt-2">Una solución tecnológica para conectar generadores y valorizadores en la capital.</p>
+        </header>
+
+        <section id="problem" class="mb-12 md:mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-palette-red">El Desafío: Residuos en Bogotá</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6 order-2 md:order-1">
+                    <h3 class="text-2xl font-bold mb-4 text-palette-dark-blue">Un Mar de Desperdicio Orgánico</h3>
+                    <p class="text-gray-700 mb-4">Cada día, Bogotá genera miles de toneladas de residuos. Una gran parte, cerca del <strong class="text-palette-green text-xl">40-50%</strong>, son orgánicos.</p>
+                    <p class="text-gray-700 mb-4">La mayoría termina en el Relleno Sanitario Doña Juana, generando <strong class="text-palette-red">metano</strong> (un potente gas de efecto invernadero), contaminando y presionando la capacidad del relleno.</p>
+                    <p class="text-gray-700">Mientras tanto, agricultores urbanos y compostadores buscan materia orgánica de calidad. ¡Hay una desconexión!</p>
+                </div>
+                <div class="order-1 md:order-2">
+                     <div class="text-center mb-6">
+                        <p class="text-6xl md:text-8xl font-black text-palette-red">~7,500</p>
+                        <p class="text-xl text-gray-600">Toneladas de residuos/día en Bogotá</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-2">Proporción estimada de residuos orgánicos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="mb-12 md:mb-16 bg-palette-blue text-white rounded-lg shadow-xl p-6 md:p-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Nuestra Solución: BioConecta</h2>
+             <p class="text-center text-lg mb-8 max-w-3xl mx-auto">Creamos una plataforma digital (App y Web) que conecta de forma fácil y eficiente a quienes generan residuos orgánicos (hogares, restaurantes) con quienes pueden darles valor (agricultores urbanos, compostadores).</p>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                <div class="bg-white text-palette-dark-blue p-4 rounded-lg shadow-md md:w-1/3">
+                    <h4 class="font-bold text-lg mb-2">Generadores</h4>
+                    <p class="text-sm">Solicitan recolección fácil, ven su impacto y contribuyen a la economía circular.</p>
+                </div>
+                <div class="flow-arrow hidden md:block"></div>
+                <div class="flow-arrow-down md:hidden"></div>
+                <div class="bg-white text-palette-dark-blue p-4 rounded-lg shadow-md md:w-1/3">
+                    <h4 class="font-bold text-lg mb-2">Plataforma BioConecta</h4>
+                    <p class="text-sm">Optimiza rutas, gestiona solicitudes, educa y mide el impacto.</p>
+                </div>
+                 <div class="flow-arrow hidden md:block"></div>
+                 <div class="flow-arrow-down md:hidden"></div>
+                 <div class="bg-white text-palette-dark-blue p-4 rounded-lg shadow-md md:w-1/3">
+                    <h4 class="font-bold text-lg mb-2">Receptores</h4>
+                    <p class="text-sm">Acceden a materia orgánica de calidad, programada y confiable para compost o biogás.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="audience" class="mb-12 md:mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-palette-green">¿A Quiénes Conectamos?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-palette-blue text-center">Generadores de Orgánicos</h3>
+                    <div class="flex flex-col sm:flex-row justify-around items-center text-center space-y-4 sm:space-y-0">
+                        <div>
+                            <span class="text-4xl">🏠</span>
+                            <p class="font-semibold mt-2">Hogares</p>
+                            <p class="text-sm text-gray-600">Residentes conscientes (Chapinero)</p>
+                        </div>
+                        <div>
+                            <span class="text-4xl">🍽️</span>
+                            <p class="font-semibold mt-2">Comercios</p>
+                            <p class="text-sm text-gray-600">Restaurantes, cafés, hoteles</p>
+                        </div>
+                         <div>
+                            <span class="text-4xl">🛒</span>
+                            <p class="font-semibold mt-2">Mercados (Futuro)</p>
+                            <p class="text-sm text-gray-600">Plazas y fruvers</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-palette-green text-center">Receptores / Valorizadores</h3>
+                     <div class="flex flex-col sm:flex-row justify-around items-center text-center space-y-4 sm:space-y-0">
+                        <div>
+                            <span class="text-4xl">🌱</span>
+                            <p class="font-semibold mt-2">Agricultores Urbanos</p>
+                            <p class="text-sm text-gray-600">Huertas comunitarias y caseras</p>
+                        </div>
+                        <div>
+                           <span class="text-4xl">♻️</span>
+                            <p class="font-semibold mt-2">Compostadores</p>
+                            <p class="text-sm text-gray-600">Iniciativas locales</p>
+                        </div>
+                         <div>
+                            <span class="text-4xl">⚡</span>
+                            <p class="font-semibold mt-2">Biogás (Futuro)</p>
+                            <p class="text-sm text-gray-600">Proyectos a mayor escala</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="howitworks" class="mb-12 md:mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-palette-blue">Así Funciona</h2>
+             <div class="bg-white rounded-lg shadow-md p-6">
+                 <div class="flex flex-col md:flex-row justify-around items-center text-center space-y-4 md:space-y-0">
+                     <div class="flex flex-col items-center">
+                        <span class="text-3xl mb-2">📱</span>
+                        <p class="font-semibold">1. Solicitud</p>
+                        <p class="text-sm text-gray-600 max-w-[150px]">Generador pide recolección vía App.</p>
+                     </div>
+                      <div class="flow-arrow hidden md:block"></div>
+                      <div class="flow-arrow-down md:hidden"></div>
+                     <div class="flex flex-col items-center">
+                         <span class="text-3xl mb-2">🗺️</span>
+                        <p class="font-semibold">2. Optimización</p>
+                        <p class="text-sm text-gray-600 max-w-[150px]">Plataforma agrupa y asigna rutas eficientes.</p>
+                     </div>
+                      <div class="flow-arrow hidden md:block"></div>
+                       <div class="flow-arrow-down md:hidden"></div>
+                     <div class="flex flex-col items-center">
+                         <span class="text-3xl mb-2">🚚</span>
+                        <p class="font-semibold">3. Recolección</p>
+                        <p class="text-sm text-gray-600 max-w-[150px]">Transportista asociado recoge los orgánicos.</p>
+                     </div>
+                      <div class="flow-arrow hidden md:block"></div>
+                       <div class="flow-arrow-down md:hidden"></div>
+                    <div class="flex flex-col items-center">
+                         <span class="text-3xl mb-2">✅</span>
+                        <p class="font-semibold">4. Entrega</p>
+                        <p class="text-sm text-gray-600 max-w-[150px]">Se entregan al receptor programado.</p>
+                     </div>
+                     <div class="flow-arrow hidden md:block"></div>
+                      <div class="flow-arrow-down md:hidden"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-3xl mb-2">🌍</span>
+                        <p class="font-semibold">5. Valorización</p>
+                        <p class="text-sm text-gray-600 max-w-[150px]">Se transforma en compost, energía, etc.</p>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+         <section id="partners" class="mb-12 md:mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-palette-yellow">Nuestros Aliados Clave</h2>
+             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                 <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center justify-center h-full">
+                     <span class="text-3xl mb-2">🤝</span>
+                     <p class="font-semibold">Empresas de Logística</p>
+                 </div>
+                 <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center justify-center h-full">
+                     <span class="text-3xl mb-2">🏛️</span>
+                     <p class="font-semibold">Alcaldías Locales</p>
+                 </div>
+                  <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center justify-center h-full">
+                     <span class="text-3xl mb-2">🌳</span>
+                     <p class="font-semibold">ONGs Ambientales</p>
+                 </div>
+                  <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center justify-center h-full">
+                     <span class="text-3xl mb-2">💻</span>
+                     <p class="font-semibold">Proveedores Tecnológicos</p>
+                 </div>
+             </div>
+        </section>
+
+        <section id="businessmodel" class="mb-12 md:mb-16">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-palette-dark-blue">Modelo de Negocio Sostenible</h2>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-palette-blue">Fuentes de Ingreso</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Suscripción Premium:</strong> Para comercios y grandes generadores.</li>
+                        <li><strong>Comisión Logística:</strong> Pequeño % sobre recolecciones gestionadas.</li>
+                        <li><strong>Freemium Hogares:</strong> Básico gratis, opciones pagas (express).</li>
+                        <li><strong>Datos Agregados (Futuro):</strong> Insights anónimos para planificación.</li>
+                         <li><strong>Venta de Compost (Futuro):</strong> Si integramos la valorización.</li>
+                    </ul>
+                 </div>
+                 <div>
+                    <div class="chart-container">
+                        <canvas id="revenueCostChart"></canvas>
+                    </div>
+                     <p class="text-center text-sm text-gray-500 mt-2">Comparación estimada de principales ingresos y costos.</p>
+                 </div>
+            </div>
+        </section>
+
+        <section id="impact" class="mb-12 md:mb-16 bg-palette-green text-palette-dark-blue rounded-lg shadow-xl p-6 md:p-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Impacto Positivo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                 <div class="bg-white rounded-lg p-6 shadow">
+                     <p class="text-5xl font-black text-palette-green mb-2">100+</p>
+                    <p class="font-semibold text-lg">Toneladas/año</p>
+                    <p class="text-gray-600 text-sm">De residuos orgánicos desviados del relleno (Proyección Año 2)</p>
+                 </div>
+                 <div class="bg-white rounded-lg p-6 shadow">
+                     <p class="text-5xl font-black text-palette-blue mb-2">50+</p>
+                     <p class="font-semibold text-lg">Ton CO₂ eq.</p>
+                     <p class="text-gray-600 text-sm">Evitadas anualmente (Proyección Año 2)</p>
+                 </div>
+                 <div class="bg-white rounded-lg p-6 shadow">
+                     <span class="text-5xl">🌍</span>
+                     <p class="font-semibold text-lg mt-2">Más Beneficios</p>
+                     <p class="text-gray-600 text-sm">Fomento economía circular, apoyo a agricultura urbana, empleo verde, conciencia ciudadana.</p>
+                 </div>
+            </div>
+             <div class="mt-8 chart-container mx-auto">
+                 <canvas id="diversionChart"></canvas>
+             </div>
+             <p class="text-center text-sm text-gray-700 mt-2">Impacto estimado en la reducción de residuos enviados a relleno.</p>
+        </section>
+
+        <footer class="text-center py-8">
+            <h2 class="text-3xl font-bold mb-4 text-palette-blue">Únete al Movimiento BioConecta</h2>
+            <p class="text-lg text-gray-700 mb-6">Descarga la app (próximamente) y empieza a transformar tus residuos orgánicos hoy mismo.</p>
+             <a href="#" class="bg-palette-green hover:bg-opacity-80 text-palette-dark-blue font-bold py-3 px-8 rounded-lg shadow-md transition duration-300 inline-block">
+                ¡Quiero Participar!
+            </a>
+            <p class="text-sm text-gray-500 mt-8">BioConecta Bogotá &copy; 2025 - Hacia una ciudad más circular.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const energeticPlayfulPalette = ['#FF6B6B', '#FFD166', '#06D6A0', '#118AB2', '#073B4C'];
+
+        function wrapLabel(str, maxWidth) {
+            if (typeof str !== 'string' || str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                const word = words[i];
+                const width = currentLine.length + word.length + 1;
+                if (width < maxWidth) {
+                    currentLine += ' ' + word;
+                } else {
+                    lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                      return label.join(' ');
+                    } else {
+                      return label;
+                    }
+                }
+            }
+        };
+
+        const ctxWaste = document.getElementById('wasteChart').getContext('2d');
+        const wasteData = {
+            labels: ['Residuos Orgánicos', 'Otros Residuos (Reciclables, Ordinarios, etc.)'],
+            datasets: [{
+                label: 'Composición Estimada Residuos Bogotá',
+                data: [45, 55],
+                backgroundColor: [
+                    energeticPlayfulPalette[2],
+                    energeticPlayfulPalette[4],
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 2
+            }]
+        };
+        new Chart(ctxWaste, {
+            type: 'doughnut',
+            data: wasteData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: false,
+                        text: 'Composición Estimada Residuos Bogotá'
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const ctxRevenueCost = document.getElementById('revenueCostChart').getContext('2d');
+        const revenueCostData = {
+            labels: ['Ingresos Estimados', 'Costos Estimados'],
+            datasets: [{
+                label: 'Modelo de Negocio (Estimado Inicial)',
+                data: [150, 190],
+                backgroundColor: [
+                    energeticPlayfulPalette[3],
+                    energeticPlayfulPalette[0],
+                 ],
+                 borderRadius: 5,
+            }]
+        };
+         new Chart(ctxRevenueCost, {
+            type: 'bar',
+            data: revenueCostData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                 indexAxis: 'y',
+                 scales: {
+                     x: {
+                         beginAtZero: true,
+                         title: { display: true, text: 'Miles de COP (Estimado)'}
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: { display: false },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const ctxDiversion = document.getElementById('diversionChart').getContext('2d');
+         const diversionData = {
+            labels: ['Residuos Desviados por BioConecta', 'Residuos a Relleno (Orgánicos restantes)'],
+            datasets: [{
+                label: 'Impacto Estimado en Desvío de Orgánicos',
+                data: [15, 85],
+                backgroundColor: [
+                    energeticPlayfulPalette[2],
+                    energeticPlayfulPalette[4],
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 2
+            }]
+        };
+         new Chart(ctxDiversion, {
+            type: 'doughnut',
+            data: diversionData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: false,
+                        text: 'Impacto en Desvío de Residuos Orgánicos'
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
+
